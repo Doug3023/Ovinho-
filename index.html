@@ -208,7 +208,7 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 @keyframes fall{0%{opacity:0;transform:translateY(-50px)}20%{opacity:1}80%{opacity:1;transform:translateY(34px) scale(.9)}100%{opacity:0;transform:translateY(40px) scale(.4)}}
 
 /* ---------- dock ---------- */
-.dock{position:absolute;z-index:7;left:14px;right:14px;bottom:14px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-radius:26px}
+.dock{position:absolute;z-index:7;left:14px;right:14px;bottom:14px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-radius:26px}
 .dbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 4px;border:0;border-radius:19px;background:transparent;font-family:var(--font-display);font-weight:600;font-size:11.5px;transition:background-color .2s,scale .12s,box-shadow .2s}
 .dbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dbtn:active:not(:disabled){scale:.95}
@@ -289,10 +289,47 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .evo-strip svg{width:100%;max-width:58px;height:auto;overflow:visible}
 .evo-strip figure.cur{color:var(--ink)}
 
+/* guarda-roupa */
+.device.ward-open{--floor:var(--ward-floor,53%)}
+.device.ward-open .pet{width:var(--ward-w,calc(54cqw*var(--grow)))}
+.device.ward-open .stage{--actor-h:var(--ward-w,calc(54cqw*var(--grow)))}
+.device.ward-open .vitals,.device.ward-open .caption{opacity:0;pointer-events:none}
+.vitals{transition:opacity .25s}
+.pedestal,.contact,.bubble{transition:bottom .45s cubic-bezier(.3,1.2,.4,1)}
+.pet{transition:width .6s cubic-bezier(.3,1.5,.5,1),bottom .45s cubic-bezier(.3,1.2,.4,1)}
+.dbtn.has-new::after{content:"";position:absolute;top:8px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--glass-strong)}
+.dbtn{position:relative}
+.head-btns{display:flex;align-items:center;gap:6px}
+.mini-btn{display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 11px 6px 8px;font-family:var(--font-display);font-weight:700;font-size:11.5px;color:#fff;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 5px 12px rgba(122,108,255,.35)}
+.mini-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mini-btn:active{scale:.94}
+.mini-btn:disabled{opacity:.45}
+.slot-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:9px}
+.slot-tab{display:grid;justify-items:center;gap:2px;padding:6px 0 5px;border:0;border-radius:13px;background:var(--track);font-family:var(--font-display);font-weight:600;font-size:9.5px;color:var(--ink-soft)}
+.slot-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.slot-tab[aria-selected="true"]{background:var(--glass-strong);color:var(--ink);box-shadow:0 4px 10px rgba(110,80,200,.18)}
+.ward-items{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.ward-items::-webkit-scrollbar{display:none}
+.w-item{position:relative;flex:none;width:72px;display:grid;justify-items:center;gap:2px;padding:5px 3px 6px;border-radius:15px;border:2px solid transparent;background:var(--glass);font-family:var(--font-display);font-weight:600;font-size:10px;line-height:1.1;text-align:center;scroll-snap-align:start;transition:translate .15s,scale .12s}
+.w-item svg{width:100%;height:56px;overflow:hidden;filter:drop-shadow(0 3px 3px rgba(60,30,120,.18))}
+.w-item.sel{border-color:var(--accent2);background:var(--glass-strong)}
+.w-item:active:not(:disabled){scale:.93}
+.w-item:disabled{cursor:not-allowed}
+.w-item:disabled svg{filter:grayscale(1) brightness(1.15);opacity:.35}
+.w-item .lock{position:absolute;top:22px;left:0;right:0;font-size:9px;font-weight:800;color:var(--ink-soft)}
+.w-item .new{position:absolute;top:3px;right:4px;font-size:8.5px;font-weight:800;color:#fff;background:var(--bad);border-radius:99px;padding:1px 5px}
+.swatches{display:flex;justify-content:space-between;gap:4px;margin-top:6px;padding:7px 8px;border-radius:999px;background:var(--track)}
+.swatches[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;padding:0;background:var(--c);box-shadow:0 2px 6px rgba(40,20,90,.25);transition:scale .12s}
+.sw.sel{scale:1.18;box-shadow:0 0 0 3px var(--accent2)}
+.sw:active{scale:.9}
+
 .toast{position:absolute;z-index:20;left:50%;top:18px;translate:-50% -16px;opacity:0;max-width:86%;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-family:var(--font-display);font-weight:600;font-size:13px;text-align:center;box-shadow:0 10px 24px rgba(30,15,80,.35);pointer-events:none;transition:opacity .25s,translate .3s cubic-bezier(.2,.9,.3,1)}
 .toast.show{opacity:1;translate:-50% 0}
 
 @media (max-width:380px){
+  .dbtn{font-size:10.5px}.dbtn svg{width:22px;height:22px}
+  .w-item{width:66px}.sw{width:23px;height:23px}
   .brand h1{font-size:20px}.tag{display:none}
   .stxt small{font-size:9.5px}
   .sico{width:24px;height:24px;border-radius:8px}
@@ -375,6 +412,19 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
     <div class="evo-strip" id="evoStrip"></div>
   </section>
 
+  <section class="glass sheet" id="wardPanel" hidden>
+    <div class="sheet-head">
+      <div><h2>Guarda-roupa</h2><p id="wardSub">Choque o ovo primeiro.</p></div>
+      <span class="head-btns">
+        <button class="mini-btn" id="wardRand" type="button" title="Sortear um visual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>Surpresa</button>
+        <button class="icon-btn" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </span>
+    </div>
+    <div class="slot-tabs" id="slotTabs" role="tablist"></div>
+    <div class="ward-items" id="wardItems"></div>
+    <div class="swatches" id="swatches" aria-label="Cor"></div>
+  </section>
+
   <section class="glass sheet" id="trainPanel" hidden>
     <div class="sheet-head">
       <div><h2>Treinar</h2><p id="trainSub">Choque o ovo primeiro.</p></div>
@@ -393,6 +443,10 @@ button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
     <button class="dbtn" id="btnDex" type="button" aria-expanded="false" aria-controls="dexPanel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
       Dinos
+    </button>
+    <button class="dbtn" id="btnWard" type="button" aria-expanded="false" aria-controls="wardPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 4 3 4 2-1.5V20h8v-9.5L18 12l3-4-5-4c-1 1.5-2.4 2-4 2s-3-.5-4-2z"/></svg>
+      Roupas
     </button>
     <button class="dbtn primary" id="btnCare" type="button" aria-expanded="false" aria-controls="carePanel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
@@ -420,7 +474,6 @@ const r1 = n => Math.round(n*10)/10;
 
 /* ---------- formas (estágios) ---------- */
 const STAGES = ['Filhote','Jovem','Aventureiro','Guardião','Lendário'];
-const GEAR   = ['tênis','cachecol','jaqueta de aventura','armadura','armadura lendária e capa'];
 const THRESH = [0,40,110,220,380];
 const GROW   = [1,1.08,1.16,1.24,1.32];
 const CAP    = [20,40,60,80,100];      // limite de atributo por forma
@@ -435,22 +488,25 @@ function spikes(cx,cy,rx,ry,angs,len,w,fill,stroke){
     return `<path d="M${p[0]} L${p[1]} L${p[2]}Z" fill="${fill}" stroke="${stroke||fill}" stroke-width="3" stroke-linejoin="round"/>`;
   }).join('');
 }
-const tail = (fill, tipY=118) => `<path d="M132 152C160 154 180 140 188 ${tipY}C192 ${tipY+30} 172 174 134 176Z" fill="${fill}"/>`;
+const tail = (fill, tipY=118) => `<path d="M126 146C156 150 180 138 188 ${tipY}C192 ${tipY+30} 172 172 128 170Z" fill="${fill}"/>`;
 const mirror = inner => `<g transform="matrix(-1 0 0 1 200 0)">${inner}</g>`;
 
-/* ---------- os 6 dinos ---------- */
+/* ---------- os 6 dinos (agora em pé, jeitinho de gente) ----------
+   tail/body: atrás do corpo (coordenadas do corpo)
+   crest/front: presos na cabeça (coordenadas antigas da cabeça, 100,84) */
 const SPECIES = [
   { id:'rexinho', name:'Rexinho', type:'Fogo', rarity:'Comum', talent:'forca',
-    c:['#ffd2a6','#ff8a4c','#e0502a'], belly:'#ffecd0', acc:['#4f8bff','#2a55c8'], arm:.7,
-    back:lv => tail('#e0502a') + spikes(186,120,0,0,[-100,-40,20],8+lv*2,5,'#ffd23a','#ffb02e')
-      + spikes(100,84,54,46,[-125,-100,-75,-50,-25],12+lv*3,7,'#ffb02e','#ff8a2e')
-      + `<circle cx="160" cy="160" r="3" fill="#ffd23a"/><circle cx="172" cy="150" r="2.4" fill="#ffd23a"/>`,
+    c:['#ffd2a6','#ff8a4c','#e0502a'], belly:'#ffecd0', acc:['#4f8bff','#2a55c8'],
+    tail:lv => tail('#e0502a') + spikes(186,120,0,0,[-100,-40,20],8+lv*2,5,'#ffd23a','#ffb02e')
+      + `<circle cx="158" cy="152" r="3" fill="#ffd23a"/><circle cx="170" cy="144" r="2.4" fill="#ffd23a"/>`,
+    crest:lv => spikes(100,84,54,46,[-125,-100,-75,-50,-25],12+lv*3,7,'#ffb02e','#ff8a2e'),
     front:lv => lv>=2 ? `<path d="M84 112l3 6 3-6M110 112l3 6 3-6" fill="#fff" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>` : '' },
 
   { id:'tricerito', name:'Tricerito', type:'Planta', rarity:'Comum', talent:'defesa',
     c:['#e2f8bd','#86d46a','#3f9e4e'], belly:'#f3fcdc', acc:['#ff8a3d','#e0561f'],
-    back:lv => { const rx=68+lv*4, ry=50+lv*4;
-      return tail('#3f9e4e') + `<ellipse cx="100" cy="76" rx="${rx}" ry="${ry}" fill="#3f9e4e"/><ellipse cx="100" cy="78" rx="${rx-12}" ry="${ry-11}" fill="#b8eb8c"/>`
+    tail:() => tail('#3f9e4e'),
+    crest:lv => { const rx=68+lv*4, ry=50+lv*4;
+      return `<ellipse cx="100" cy="76" rx="${rx}" ry="${ry}" fill="#3f9e4e"/><ellipse cx="100" cy="78" rx="${rx-12}" ry="${ry-11}" fill="#b8eb8c"/>`
         + [-165,-140,-115,-90,-65,-40,-15].map(a => { const t=a*Math.PI/180; return `<circle cx="${r1(100+rx*Math.cos(t))}" cy="${r1(76+ry*Math.sin(t))}" r="7" fill="#2f8a3e"/>`; }).join(''); },
     front:lv => { const h=lv*5;
       const horn = `<path d="M74 54Q68 ${36-h} 78 ${22-h}Q90 36 88 52Z" fill="#fff7e0" stroke="#d9c39a" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -458,30 +514,32 @@ const SPECIES = [
 
   { id:'estegovolt', name:'Estegovolt', type:'Raio', rarity:'Raro', talent:'espec',
     c:['#fff4b4','#ffd43d','#e9a300'], belly:'#fffbe2', acc:['#7a5cff','#5135d6'],
-    back:lv => tail('#e9a300',122) + spikes(186,122,0,0,[-80,-30],14+lv*2,4,'#5135d6')
-      + spikes(100,84,54,46,[-160,-128,-96,-64,-32],20+lv*4,11,'#8f6bff','#5135d6')
-      + spikes(100,146,44,36,[-40,-8],16+lv*3,9,'#8f6bff','#5135d6'),
+    tail:lv => tail('#e9a300',122) + spikes(186,122,0,0,[-80,-30],14+lv*2,4,'#5135d6'),
+    body:lv => spikes(100,124,28,26,[-165,-130,-50,-15],14+lv*3,9,'#8f6bff','#5135d6'),
+    crest:lv => spikes(100,84,54,46,[-160,-128,-96,-64,-32],20+lv*4,11,'#8f6bff','#5135d6'),
     front:() => `<path d="M99 44L92 57H100L96 68L109 53H101L105 44Z" fill="#7a5cff"/>` },
 
   { id:'pterita', name:'Pterita', type:'Vento', rarity:'Raro', talent:'veloc',
     c:['#d8fbff','#6fd6e6','#2aa2c0'], belly:'#effdff', acc:['#ff5d8f','#d93b70'],
-    back:lv => { const y=60-lv*6;
-      const wing = `<path d="M66 136C42 122 18 98 8 ${y}C24 ${y+16} 38 ${y+16} 44 ${y+26}C50 ${y+44} 58 108 72 116Z" fill="#2aa2c0"/><path d="M60 128C42 114 26 96 16 ${y+8}" fill="none" stroke="#8fe8f2" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`;
-      return wing + mirror(wing) + `<path d="M116 48C140 ${18-lv*4} 168 ${8-lv*4} 186 ${14-lv*4}C166 28 150 46 132 62Z" fill="#2aa2c0"/>`; },
+    tail:() => '',
+    body:lv => { const y=52-lv*6;
+      const wing = `<path d="M76 122C52 110 22 86 10 ${y}C26 ${y+16} 40 ${y+16} 46 ${y+26}C52 ${y+44} 62 98 78 104Z" fill="#2aa2c0"/><path d="M70 114C50 102 30 84 18 ${y+8}" fill="none" stroke="#8fe8f2" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>`;
+      return wing + mirror(wing); },
+    crest:lv => `<path d="M116 48C140 ${18-lv*4} 168 ${8-lv*4} 186 ${14-lv*4}C166 28 150 46 132 62Z" fill="#2aa2c0"/>`,
     front:() => '' },
 
   { id:'braquinho', name:'Braquinho', type:'Água', rarity:'Comum', talent:'vigor',
     c:['#d2ecff','#62b2ff','#2f74da'], belly:'#eaf6ff', acc:['#ffc23d','#f08a00'],
-    head:{cy:58,rx:44,ry:38}, face:{ckx:32,ex:22},
-    neck:g => `<rect x="82" y="70" width="36" height="72" rx="18" fill="url(#${g})"/>`,
-    back:lv => `<path d="M134 156C168 158 190 148 194 ${116-lv*5}C200 ${150-lv*2} 182 178 134 178Z" fill="#2f74da"/>`,
+    head:{cy:58,rx:44,ry:38}, face:{ckx:32,ex:22}, at:{cy:38, s:.92},
+    neck:g => `<rect x="86" y="44" width="28" height="64" rx="14" fill="url(#${g})"/>`,
+    tail:lv => `<path d="M126 150C164 154 188 144 194 ${116-lv*5}C200 ${150-lv*2} 182 174 128 172Z" fill="#2f74da"/>`,
     front:lv => `<path d="M100 ${12-lv*2}C107 ${22-lv} 111 28 100 32C89 28 93 ${22-lv} 100 ${12-lv*2}Z" fill="#62d0ff" stroke="#2f74da" stroke-width="2"/><circle cx="74" cy="42" r="4" fill="#fff" opacity=".5"/><circle cx="128" cy="40" r="3" fill="#fff" opacity=".5"/>` },
 
   { id:'cristalino', name:'Cristalino', type:'Cristal', rarity:'Épico', talent:'all',
     c:['#f4eeff','#bba5ff','#7c60e8'], belly:'#f8f4ff', acc:['#2fd4a0','#16a27a'],
-    back:lv => tail('#5e44c8',132) + `<circle cx="188" cy="134" r="${12+lv}" fill="#5e44c8"/>` + spikes(188,134,0,0,[-60,0,60],10+lv*2,5,'#8ff0ff','#4fc3e0')
-      + `<ellipse cx="100" cy="138" rx="60" ry="44" fill="#5e44c8"/>`
-      + spikes(100,138,60,44,[-172,-145,-118,-62,-35,-8],14+lv*3,7,'#8ff0ff','#4fc3e0'),
+    tail:lv => tail('#5e44c8',132) + `<circle cx="188" cy="134" r="${12+lv}" fill="#5e44c8"/>` + spikes(188,134,0,0,[-60,0,60],10+lv*2,5,'#8ff0ff','#4fc3e0'),
+    body:lv => `<ellipse cx="100" cy="126" rx="42" ry="34" fill="#5e44c8"/>`
+      + spikes(100,126,42,34,[-172,-145,-118,-62,-35,-8],12+lv*3,7,'#8ff0ff','#4fc3e0'),
     front:lv => `<path d="M100 ${42-lv*2}L108 52L100 62L92 52Z" fill="#8ff0ff" stroke="#4fc3e0" stroke-width="2" stroke-linejoin="round"/>` }
 ];
 
@@ -511,61 +569,204 @@ function faceSVG(f, mood, blink){
   return cheeks + eyes + mouth;
 }
 
-/* ---------- equipamento por forma ---------- */
-function shoe(x, lv, sp, m, au){
-  const [a1,a2] = sp.acc, sw = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"`;
-  if (lv >= 3){
-    const trim = lv>=4 ? `url(#${au})` : '#4a5670';
+/* ---------- cores das roupas ---------- */
+const hex2 = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16));
+const mix = (a, b, t) => '#'+hex2(a).map((v,i) => Math.round(v+(hex2(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const dark = (c, t=.25) => mix(c,'#000000',t), light = (c, t=.35) => mix(c,'#ffffff',t);
+const PALETTE = ['#ff5a5f','#ff9f1c','#ffd23f','#3ecf8e','#3b8dff','#8f6bff','#ff7eb3','#f4f2fa','#3a3550'];
+
+/* ---------- guarda-roupa ---------- */
+const SLOTS = [
+  {k:'chapeu', label:'Chapéu',    vb:'26 -18 148 112', svg:'<path d="M4 15c0-5 3.6-9 8-9s8 4 8 9"/><path d="M2 15h20"/>'},
+  {k:'acess',  label:'Acessório', vb:'30 22 140 104',  svg:'<circle cx="7" cy="13" r="3.5"/><circle cx="17" cy="13" r="3.5"/><path d="M10.5 13h3"/>'},
+  {k:'corpo',  label:'Roupa',     vb:'28 82 144 104',  svg:'<path d="M8 4l-5 4 3 4 2-1.5V20h8v-9.5L18 12l3-4-5-4c-1 1.5-2.4 2-4 2s-3-.5-4-2z"/>'},
+  {k:'pernas', label:'Calça',     vb:'44 122 112 80',  svg:'<path d="M6 3h12l1 18h-5l-2-11-2 11H5z"/>'},
+  {k:'pes',    label:'Sapato',    vb:'52 148 96 54',   svg:'<path d="M3 17v-6l5-1 3 3h5c3 0 5 2 5 4v1H3z"/>'},
+  {k:'costas', label:'Costas',    vb:'0 4 200 200',    svg:'<path d="M12 3v18M12 4C7 8 5 14 4 20h16c-1-6-3-12-8-16z"/>'}
+];
+// lv = forma em que a peça é liberada
+const ITEMS = [
+  {s:'chapeu', id:'nada', name:'Nada', lv:0}, {s:'chapeu', id:'bone', name:'Boné', lv:0}, {s:'chapeu', id:'laco', name:'Laço', lv:0},
+  {s:'chapeu', id:'festa', name:'Festa', lv:0}, {s:'chapeu', id:'gorro', name:'Gorro', lv:1}, {s:'chapeu', id:'cartola', name:'Cartola', lv:2},
+  {s:'chapeu', id:'coroa', name:'Coroa', lv:4},
+  {s:'acess', id:'nada', name:'Nada', lv:0}, {s:'acess', id:'oculos', name:'Óculos', lv:0}, {s:'acess', id:'gravata', name:'Gravatinha', lv:0},
+  {s:'acess', id:'cachecol', name:'Cachecol', lv:1}, {s:'acess', id:'escuros', name:'Óculos escuros', lv:2},
+  {s:'corpo', id:'nada', name:'Nada', lv:0}, {s:'corpo', id:'camiseta', name:'Camiseta', lv:0}, {s:'corpo', id:'vestido', name:'Vestido', lv:0},
+  {s:'corpo', id:'moletom', name:'Moletom', lv:1}, {s:'corpo', id:'jaqueta', name:'Jaqueta', lv:2}, {s:'corpo', id:'terno', name:'Terno', lv:2},
+  {s:'corpo', id:'armadura', name:'Armadura', lv:3}, {s:'corpo', id:'lendaria', name:'Armadura de ouro', lv:4},
+  {s:'pernas', id:'nada', name:'Nada', lv:0}, {s:'pernas', id:'shorts', name:'Shorts', lv:0}, {s:'pernas', id:'saia', name:'Saia', lv:0},
+  {s:'pernas', id:'calca', name:'Calça', lv:1},
+  {s:'pes', id:'nada', name:'Descalço', lv:0}, {s:'pes', id:'tenis', name:'Tênis', lv:0}, {s:'pes', id:'pantufa', name:'Pantufa', lv:1},
+  {s:'pes', id:'botas', name:'Botas', lv:2}, {s:'pes', id:'metal', name:'Botas de metal', lv:3},
+  {s:'costas', id:'nada', name:'Nada', lv:0}, {s:'costas', id:'asas', name:'Asinhas', lv:1}, {s:'costas', id:'mochila', name:'Mochila', lv:2},
+  {s:'costas', id:'capa', name:'Capa', lv:3}
+];
+const itemsOf = k => ITEMS.filter(i => i.s===k);
+const NOCOLOR = {nada:1};
+// visual padrão de cada forma (o que ele "ganha" ao evoluir)
+function stageOutfit(lv, sp){
+  const a = sp ? sp.acc[0] : PALETTE[4], b = sp ? sp.acc[1] : PALETTE[5];
+  const o = {chapeu:{id:'nada'}, acess:{id:'nada'}, corpo:{id:'nada'}, pernas:{id:'nada'}, pes:{id:'tenis', c:a}, costas:{id:'nada'}};
+  if (lv>=1) o.acess = {id:'cachecol', c:lv>=2 ? b : a};
+  if (lv>=2){ o.corpo = {id:'jaqueta', c:a}; o.pernas = {id:'shorts', c:b}; o.pes = {id:'botas', c:b}; }
+  if (lv>=3){ o.corpo = {id:'armadura', c:sp ? sp.c[1] : a}; o.pes = {id:'metal', c:a}; o.acess = {id:'nada'}; o.pernas = {id:'nada'}; }
+  if (lv>=4){ o.corpo = {id:'lendaria', c:sp ? sp.c[1] : a}; o.costas = {id:'capa', c:b}; o.chapeu = {id:'coroa', c:a}; }
+  return o;
+}
+const newItems = lv => ITEMS.filter(i => i.lv===lv && i.id!=='nada').map(i => i.name.toLowerCase());
+
+/* ---------- peças de roupa (corpo: 200x200; cabeça: coordenadas da cabeça) ---------- */
+const TORSO = 'M72 108C72 101 86 98 100 98C114 98 128 101 128 108L132 142C133 154 118 158 100 158C82 158 67 154 68 142Z';
+const SHIRT = (hem=146) => `M72 108C72 101 86 98 100 98C114 98 128 101 128 108L131 ${hem-6}C131 ${hem} 118 ${hem+3} 100 ${hem+3}C82 ${hem+3} 69 ${hem} 69 ${hem-6}Z`;
+const ARM = 'M78 108C67 116 62 128 61 141';
+const SLEEVE = 'M78 108C72 112 69 117 67 122';
+const both = s => s + mirror(s);
+const sw = c => `stroke="${dark(c,.35)}" stroke-width="1.6" stroke-linejoin="round"`;
+
+function shoe(x, kind, c, m, au){
+  const sk = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"`;
+  if (kind==='metal'){
+    const trim = c==='gold' ? `url(#${au})` : '#4a5670';
     return `<path d="M${x-14} 194L${x-14} 170Q${x-14} 166 ${x-10} 166L${x+2} 166Q${x+6} 166 ${x+6} 170L${x+6} 180C${x+12} 182 ${x+19} 185 ${x+19} 191L${x+19} 194Z" fill="url(#${m})" stroke="#4a5670" stroke-width="2.2" stroke-linejoin="round"/>`
-      + `<path d="M${x-14} 174H${x+6}" stroke="${trim}" stroke-width="3"/><path d="M${x-15} 192H${x+20}V197H${x-15}Z" fill="${trim}" stroke="#4a5670" stroke-width="1.6"/>`
-      + `<circle cx="${x-4}" cy="182" r="3" fill="${sp.c[1]}" stroke="#fff" stroke-width="1.2"/>`;
+      + `<path d="M${x-14} 174H${x+6}" stroke="${trim}" stroke-width="3"/><path d="M${x-15} 192H${x+20}V197H${x-15}Z" fill="${trim}" stroke="#4a5670" stroke-width="1.6"/>`;
   }
-  let s = '';
-  if (lv === 2) s += `<rect x="${x-13}" y="171" width="17" height="13" rx="4" fill="${a1}" ${sw}/>`;
-  s += `<path d="M${x-14} 194C${x-15} 184 ${x-10} 179 ${x-2} 179L${x+4} 179C${x+8} 184 ${x+18} 185 ${x+19} 191L${x+19} 194Z" fill="#fff" ${sw}/>`;
-  s += `<path d="M${x-15} 192H${x+20}V195Q${x+20} 198 ${x+17} 198H${x-12}Q${x-15} 198 ${x-15} 195Z" fill="${a2}" ${sw}/>`;
-  s += `<circle cx="${x+5}" cy="188" r="2.8" fill="${a1}"/>`;
-  if (lv >= 1) s += `<path d="M${x-6} 183h6M${x-4} 186.5h6" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
-  return s;
+  if (kind==='botas')
+    return `<path d="M${x-13} 194L${x-13} 166Q${x-13} 162 ${x-9} 162L${x+1} 162Q${x+5} 162 ${x+5} 166L${x+5} 180C${x+12} 182 ${x+18} 186 ${x+18} 191L${x+18} 194Z" fill="${c}" ${sk}/>`
+      + `<path d="M${x-14} 167H${x+6}" stroke="${light(c,.45)}" stroke-width="4" stroke-linecap="round"/><path d="M${x-14} 192H${x+19}V196H${x-14}Z" fill="${dark(c,.4)}" ${sk}/>`;
+  if (kind==='pantufa')
+    return `<ellipse cx="${x+2}" cy="189" rx="17" ry="9" fill="${c}" ${sk}/><ellipse cx="${x+2}" cy="187" rx="11" ry="5" fill="${light(c,.55)}"/>`
+      + `<circle cx="${x+12}" cy="181" r="5" fill="${light(c,.7)}" stroke="${INK}" stroke-width="1.8"/><circle cx="${x+11}" cy="180" r="1.2" fill="${INK}"/>`;
+  // tênis
+  return `<path d="M${x-14} 194C${x-15} 184 ${x-10} 179 ${x-2} 179L${x+4} 179C${x+8} 184 ${x+18} 185 ${x+19} 191L${x+19} 194Z" fill="#fff" ${sk}/>`
+    + `<path d="M${x-15} 192H${x+20}V195Q${x+20} 198 ${x+17} 198H${x-12}Q${x-15} 198 ${x-15} 195Z" fill="${c}" ${sk}/>`
+    + `<circle cx="${x+5}" cy="188" r="2.8" fill="${c}"/><path d="M${x-6} 183h6M${x-4} 186.5h6" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`;
 }
 
-function dinoSVG(sp, mood='content', blink=false, uid='x', lv=0){
+function hatSVG(o, h){
+  const {id, c} = o, {cx, cy, rx, ry} = h, top = cy-ry;
+  const sk = `stroke="${dark(c,.35)}" stroke-width="2" stroke-linejoin="round"`;
+  switch(id){
+    case 'bone': return `<path d="M${cx-rx*.8} ${top+ry*.62}C${cx-rx*.82} ${top+2} ${cx-rx*.4} ${top-8} ${cx} ${top-8}C${cx+rx*.4} ${top-8} ${cx+rx*.82} ${top+2} ${cx+rx*.8} ${top+ry*.62}Z" fill="${c}" ${sk}/>`
+      + `<path d="M${cx} ${top-8}V${top+ry*.6}" stroke="${dark(c,.2)}" stroke-width="2"/><circle cx="${cx}" cy="${top-8}" r="4" fill="${dark(c,.2)}"/>`
+      + `<path d="M${cx-rx*.86} ${top+ry*.6}Q${cx+rx*.1} ${top+ry*.82} ${cx+rx*1.08} ${top+ry*.56}Q${cx+rx*.2} ${top+ry*.5} ${cx-rx*.86} ${top+ry*.6}Z" fill="${dark(c,.15)}" ${sk}/>`;
+    case 'gorro': return `<path d="M${cx-rx*.84} ${top+ry*.5}C${cx-rx*.84} ${top-4} ${cx-rx*.3} ${top-14} ${cx} ${top-14}C${cx+rx*.3} ${top-14} ${cx+rx*.84} ${top-4} ${cx+rx*.84} ${top+ry*.5}Z" fill="${c}" ${sk}/>`
+      + `<path d="M${cx-rx*.5} ${top-4}V${top+ry*.4}M${cx} ${top-12}V${top+ry*.4}M${cx+rx*.5} ${top-4}V${top+ry*.4}" stroke="${dark(c,.15)}" stroke-width="3" stroke-linecap="round"/>`
+      + `<rect x="${cx-rx*.9}" y="${top+ry*.36}" width="${rx*1.8}" height="14" rx="7" fill="${light(c,.3)}" ${sk}/><circle cx="${cx}" cy="${top-18}" r="9" fill="${light(c,.6)}" ${sk}/>`;
+    case 'laco': { const x=cx+rx*.55, y=top+10;
+      return `<path d="M${x} ${y}L${x-20} ${y-12}Q${x-26} ${y} ${x-20} ${y+12}Z" fill="${c}" ${sk}/><path d="M${x} ${y}L${x+20} ${y-12}Q${x+26} ${y} ${x+20} ${y+12}Z" fill="${c}" ${sk}/><circle cx="${x}" cy="${y}" r="6" fill="${dark(c,.15)}" ${sk}/>`; }
+    case 'festa': { const x=cx+8, y=top+6;
+      return `<g transform="rotate(12 ${x} ${y})"><path d="M${x-22} ${y}L${x} ${y-50}L${x+22} ${y}Z" fill="${c}" ${sk}/><path d="M${x-15} ${y-16}L${x+15} ${y-16}M${x-8} ${y-32}L${x+8} ${y-32}" stroke="${light(c,.6)}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y-52}" r="7" fill="${light(c,.6)}" ${sk}/></g>`; }
+    case 'cartola': return `<ellipse cx="${cx}" cy="${top+6}" rx="${rx*.78}" ry="9" fill="#2b2440" stroke="#16122a" stroke-width="2"/>`
+      + `<path d="M${cx-rx*.48} ${top+4}V${top-34}Q${cx} ${top-40} ${cx+rx*.48} ${top-34}V${top+4}Q${cx} ${top+10} ${cx-rx*.48} ${top+4}Z" fill="#2b2440" stroke="#16122a" stroke-width="2"/>`
+      + `<path d="M${cx-rx*.48} ${top-6}Q${cx} ${top} ${cx+rx*.48} ${top-6}V${top-14}Q${cx} ${top-8} ${cx-rx*.48} ${top-14}Z" fill="${c}"/>`;
+    case 'coroa': return `<path d="M${cx-30} ${top+12}L${cx-34} ${top-16}L${cx-16} ${top-2}L${cx} ${top-24}L${cx+16} ${top-2}L${cx+34} ${top-16}L${cx+30} ${top+12}Q${cx} ${top+18} ${cx-30} ${top+12}Z" fill="url(#AU)" stroke="#c07a10" stroke-width="2" stroke-linejoin="round"/>`
+      + `<circle cx="${cx}" cy="${top+6}" r="5" fill="${c}" stroke="#fff" stroke-width="1.5"/><circle cx="${cx-20}" cy="${top+7}" r="3" fill="#fff"/><circle cx="${cx+20}" cy="${top+7}" r="3" fill="#fff"/>`;
+  }
+  return '';
+}
+
+function glassesSVG(o, f){
+  const {ey, ex=26} = f, L = 100-ex, R = 100+ex, c = o.c;
+  if (o.id==='oculos') return [L,R].map(x => `<circle cx="${x}" cy="${ey}" r="14" fill="rgba(255,255,255,.18)" stroke="${c}" stroke-width="3.5"/>`).join('')
+    + `<path d="M${L+14} ${ey-2}Q100 ${ey-8} ${R-14} ${ey-2}" fill="none" stroke="${c}" stroke-width="3"/>`;
+  if (o.id==='escuros') return [L,R].map(x => `<path d="M${x-16} ${ey-9}H${x+15}Q${x+15} ${ey+13} ${x} ${ey+13}Q${x-16} ${ey+13} ${x-16} ${ey-9}Z" fill="#241d3d" stroke="${c}" stroke-width="3"/><path d="M${x-9} ${ey-4}L${x-3} ${ey-4}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`).join('')
+    + `<path d="M${L+15} ${ey-7}H${R-15}" stroke="${c}" stroke-width="3.5"/>`;
+  return '';
+}
+
+function dinoSVG(sp, mood='content', blink=false, uid='x', lv=0, outfit, vb='0 0 200 200'){
+  if (!outfit) outfit = (S.sp && S.sp.id===sp.id && S.lvl===lv && S.outfit) ? S.outfit : stageOutfit(lv, sp);
+  const O = k => { const o = outfit[k] || {id:'nada'}; return {id:o.id, c:o.c || sp.acc[0]}; };
+  const top = O('corpo'), pants = O('pernas'), feet = O('pes'), hat = O('chapeu'), acc = O('acess'), back = O('costas');
   const g='g-'+uid, m='m-'+uid, au='au-'+uid;
   const h = Object.assign({cx:100, cy:84, rx:54, ry:46}, sp.head||{});
   const face = Object.assign({ey:h.cy-4, my:Math.round(h.cy+h.ry*.45)}, sp.face||{});
-  const [a1,a2] = sp.acc;
-  const metalStroke = lv>=4 ? `url(#${au})` : '#5d6a84', metalW = lv>=4 ? 3.5 : 2;
+  const at = Object.assign({cy:62, s:.88}, sp.at||{});
+  const headT = `translate(100 ${at.cy}) scale(${at.s}) translate(${-h.cx} ${-h.cy})`;
+  const skin = sp.c[1], skinD = sp.c[2];
+  const gold = top.id==='lendaria';
+  const metal = top.id==='armadura' || gold, mStroke = gold ? `url(#${au})` : '#5d6a84', mW = gold ? 3.2 : 2;
   let s = `<defs><radialGradient id="${g}" cx=".35" cy=".28" r=".95"><stop offset="0" stop-color="${sp.c[0]}"/><stop offset=".55" stop-color="${sp.c[1]}"/><stop offset="1" stop-color="${sp.c[2]}"/></radialGradient>`
     + `<linearGradient id="${m}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fd"/><stop offset=".5" stop-color="#bcc6d8"/><stop offset="1" stop-color="#7f8ca5"/></linearGradient>`
     + `<linearGradient id="${au}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".5" stop-color="#ffc93d"/><stop offset="1" stop-color="#d9901a"/></linearGradient></defs>`;
 
-  // capa (lendário) fica atrás de tudo
-  if (lv >= 4) s += `<path d="M66 118Q38 158 44 196H156Q162 158 134 118Z" fill="${a2}"/><path d="M74 124Q54 160 58 192H142Q146 160 126 124Z" fill="${a1}" opacity=".55"/>`;
-  s += sp.back(lv);
-  // pernas e corpo
-  s += `<rect x="72" y="162" width="22" height="28" rx="10" fill="${sp.c[2]}"/><rect x="106" y="162" width="22" height="28" rx="10" fill="${sp.c[2]}"/>`;
-  s += `<ellipse cx="100" cy="146" rx="44" ry="36" fill="url(#${g})"/>`;
+  // costas: capa e asinhas ficam atrás de tudo
+  if (back.id==='capa') s += `<path d="M74 104Q44 150 46 196H154Q156 150 126 104Z" fill="${dark(back.c,.15)}"/><path d="M80 110Q58 152 60 190H140Q142 152 120 110Z" fill="${back.c}" opacity=".8"/>`;
+  if (back.id==='asas') s += both(`<path d="M80 114C62 94 36 92 28 104C38 108 32 116 42 120C34 126 44 134 54 128C58 136 72 132 82 124Z" fill="#fff" stroke="${light(back.c,.2)}" stroke-width="2.5" stroke-linejoin="round"/>`);
+  s += (sp.tail ? sp.tail(lv) : '') + (sp.body ? sp.body(lv) : '');
+  if (back.id==='mochila') s += `<rect x="58" y="96" width="84" height="56" rx="18" fill="${dark(back.c,.1)}" ${sw(back.c)}/>`;
+
+  // pernas e pés
+  s += `<rect x="79" y="144" width="18" height="44" rx="9" fill="${skinD}"/><rect x="103" y="144" width="18" height="44" rx="9" fill="${skinD}"/>`;
+  if (feet.id==='nada') s += both(`<ellipse cx="113" cy="190" rx="12" ry="7" fill="${skinD}"/><path d="M107 194v-3M113 195v-3M119 194v-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`);
+  // corpo
   if (sp.neck) s += sp.neck(g);
+  else s += `<rect x="90" y="84" width="20" height="22" rx="9" fill="${skin}"/>`;
+  s += `<path d="${TORSO}" fill="url(#${g})"/>`;
+  s += `<ellipse cx="100" cy="130" rx="19" ry="22" fill="${sp.belly}"/>`;
+  // calça / shorts / saia
+  if (pants.id==='shorts') s += `<path d="M69 136H131L133 156Q133 166 124 166H104L100 156L96 166H76Q67 166 67 156Z" fill="${pants.c}" ${sw(pants.c)}/><path d="M69 142H131" stroke="${dark(pants.c,.2)}" stroke-width="3"/>`;
+  if (pants.id==='calca') s += `<path d="M69 136H131L133 156L122 188H104L100 158L96 188H78L67 156Z" fill="${pants.c}" ${sw(pants.c)}/><path d="M69 142H131" stroke="${dark(pants.c,.2)}" stroke-width="3"/><path d="M110 166V184M90 166V184" stroke="${light(pants.c,.3)}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+  if (pants.id==='saia') s += `<path d="M70 136H130L142 168Q100 176 58 168Z" fill="${pants.c}" ${sw(pants.c)}/><path d="M78 140L70 168M100 140V172M122 140L130 168" stroke="${dark(pants.c,.15)}" stroke-width="2.4"/>`;
+  // sapatos (depois da calça)
+  if (feet.id!=='nada'){ const sh = shoe(113, feet.id, feet.c, m, au); s += sh + mirror(sh); }
+
   // roupa do tronco
-  const torso = 'M58 146C58 118 76 110 100 110C124 110 142 118 142 146C142 166 128 180 100 181C72 180 58 166 58 146Z';
-  if (lv <= 1) s += `<ellipse cx="100" cy="154" rx="26" ry="22" fill="${sp.belly}"/>`;
-  else if (lv === 2) s += `<path d="${torso}" fill="${a1}"/><path d="M62 166Q100 186 138 166L136 172Q100 190 64 172Z" fill="${a2}"/><path d="M100 116V178" stroke="${a2}" stroke-width="3"/><circle cx="100" cy="126" r="2.5" fill="#fff"/><rect x="108" y="146" width="18" height="12" rx="3" fill="none" stroke="${a2}" stroke-width="2.5"/><circle cx="84" cy="140" r="7" fill="#fff"/><circle cx="84" cy="140" r="4" fill="${sp.c[1]}"/>`;
-  else s += `<path d="${torso}" fill="url(#${m})" stroke="${metalStroke}" stroke-width="${metalW}"/><path d="M64 150Q100 162 136 150M66 166Q100 178 134 166" fill="none" stroke="#5d6a84" stroke-width="2" opacity=".7"/><path d="M100 124L110 136L100 148L90 136Z" fill="${sp.c[1]}" stroke="${metalStroke}" stroke-width="2.5" stroke-linejoin="round"/><path d="M98 128L94 136" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
-  // braços
-  const armC = lv===2 ? a1 : sp.c[1], ar = 14*(sp.arm||1);
-  const arm = `<ellipse cx="58" cy="${146-(1-(sp.arm||1))*10}" rx="9" ry="${ar}" fill="${armC}" transform="rotate(28 58 146)"/>` + (lv>=3 ? `<rect x="46" y="150" width="14" height="8" rx="3" fill="url(#${m})" stroke="${metalStroke}" stroke-width="1.6" transform="rotate(28 58 146)"/>` : '');
+  const tc = top.c;
+  let sleeve = '';                                  // manga desenhada sobre o braço
+  switch (top.id){
+    case 'camiseta':
+      s += `<path d="${SHIRT(146)}" fill="${tc}" ${sw(tc)}/><path d="M89 99Q100 109 111 99" fill="none" stroke="${dark(tc,.25)}" stroke-width="3" stroke-linecap="round"/>`
+        + `<path d="M100 116l3.2 6.4 7 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7-1z" fill="${light(tc,.6)}"/>`;
+      sleeve = `<path d="${SLEEVE}" stroke="${tc}" stroke-width="17" stroke-linecap="round" fill="none"/>`; break;
+    case 'vestido':
+      s += `<path d="M72 108C72 101 86 98 100 98C114 98 128 101 128 108L130 136L144 170Q100 180 56 170L70 136Z" fill="${tc}" ${sw(tc)}/>`
+        + `<path d="M70 134Q100 142 130 134" stroke="${light(tc,.55)}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="138" r="5" fill="${light(tc,.55)}"/>`
+        + `<path d="M62 168Q100 176 138 168" stroke="${light(tc,.4)}" stroke-width="3" fill="none" stroke-dasharray="1 6" stroke-linecap="round"/>`;
+      sleeve = `<circle cx="76" cy="110" r="10" fill="${light(tc,.25)}" ${sw(tc)}/>`; break;
+    case 'moletom':
+      s += `<path d="M78 100Q100 112 122 100L120 96Q100 104 80 96Z" fill="${dark(tc,.2)}"/>`
+        + `<path d="${SHIRT(150)}" fill="${tc}" ${sw(tc)}/><path d="M70 146Q100 156 130 146" stroke="${dark(tc,.15)}" stroke-width="5" fill="none"/>`
+        + `<path d="M86 130H114L118 144H82Z" fill="${dark(tc,.12)}"/><path d="M95 102V116M105 102V116" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
+      sleeve = `<path d="${ARM}" stroke="${tc}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M62.5 136L61 141" stroke="${dark(tc,.15)}" stroke-width="17" stroke-linecap="round"/>`; break;
+    case 'jaqueta':
+      s += `<path d="${SHIRT(150)}" fill="${tc}" ${sw(tc)}/><path d="M100 100V152" stroke="${dark(tc,.3)}" stroke-width="3"/>`
+        + `<path d="M84 98L100 112L92 120ZM116 98L100 112L108 120Z" fill="${dark(tc,.2)}"/><rect x="106" y="132" width="16" height="11" rx="3" fill="none" stroke="${dark(tc,.3)}" stroke-width="2.4"/>`
+        + `<circle cx="86" cy="126" r="6.5" fill="#fff"/><circle cx="86" cy="126" r="3.6" fill="${skin}"/>`;
+      sleeve = `<path d="${ARM}" stroke="${tc}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M62.5 136L61 141" stroke="${dark(tc,.3)}" stroke-width="17" stroke-linecap="round"/>`; break;
+    case 'terno':
+      s += `<path d="${SHIRT(150)}" fill="${tc}" ${sw(tc)}/><path d="M90 99L100 128L110 99Z" fill="#fff"/>`
+        + `<path d="M88 99L100 128L84 116ZM112 99L100 128L116 116Z" fill="${dark(tc,.25)}"/>`
+        + `<path d="M100 105L91 100V110ZM100 105L109 100V110Z" fill="#ff5470" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`
+        + `<circle cx="100" cy="136" r="2.4" fill="${dark(tc,.4)}"/><circle cx="100" cy="144" r="2.4" fill="${dark(tc,.4)}"/>`;
+      sleeve = `<path d="${ARM}" stroke="${tc}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M62.5 136L61 141" stroke="#fff" stroke-width="17" stroke-linecap="round"/>`; break;
+    case 'armadura': case 'lendaria':
+      s += `<path d="${SHIRT(150)}" fill="url(#${m})" stroke="${mStroke}" stroke-width="${mW}"/>`
+        + `<path d="M72 128Q100 138 128 128M71 142Q100 152 129 142" fill="none" stroke="#5d6a84" stroke-width="2" opacity=".7"/>`
+        + `<path d="M100 106L110 118L100 130L90 118Z" fill="${tc}" stroke="${mStroke}" stroke-width="2.5" stroke-linejoin="round"/><path d="M98 110L94 118" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>`;
+      sleeve = `<rect x="54" y="130" width="15" height="10" rx="3" fill="url(#${m})" stroke="${mStroke}" stroke-width="1.6" transform="rotate(14 61 135)"/>`
+        + `<ellipse cx="76" cy="108" rx="15" ry="10" fill="url(#${m})" stroke="${mStroke}" stroke-width="${mW}"/>`; break;
+  }
+  // braços + mãozinhas
+  const arm = `<path d="${ARM}" stroke="${skin}" stroke-width="13" stroke-linecap="round" fill="none"/>` + sleeve
+    + `<circle cx="61" cy="146" r="8" fill="${skin}"/><circle cx="56" cy="149" r="3.4" fill="${skin}" stroke="${skinD}" stroke-width="1"/><path d="M59 151.5v2.5M63 151.5v2.5" stroke="${skinD}" stroke-width="1.6" stroke-linecap="round"/>`;
   s += arm + mirror(arm);
-  if (lv >= 3){ const pd = `<ellipse cx="62" cy="126" rx="17" ry="11" fill="url(#${m})" stroke="${metalStroke}" stroke-width="${metalW}"/>`; s += pd + mirror(pd); }
-  // cachecol e cabeça
-  if (lv===1 || lv===2) s += `<path d="M62 122Q100 140 138 122L140 134Q100 152 60 134Z" fill="${lv===2?a2:a1}"/><path d="M116 138L128 164L114 162L106 140Z" fill="${lv===2?a1:a2}"/>`;
-  s += `<ellipse cx="${h.cx}" cy="${h.cy}" rx="${h.rx}" ry="${h.ry}" fill="url(#${g})"/>`;
-  s += `<ellipse cx="${h.cx}" cy="${r1(h.cy+h.ry*.44)}" rx="${r1(h.rx*.5)}" ry="${r1(h.ry*.3)}" fill="${sp.belly}" opacity=".75"/>`;
-  s += `<circle cx="${h.cx-7}" cy="${r1(h.cy+h.ry*.3)}" r="2.2" fill="${INK}" opacity=".45"/><circle cx="${h.cx+7}" cy="${r1(h.cy+h.ry*.3)}" r="2.2" fill="${INK}" opacity=".45"/>`;
-  if (lv >= 4){ const top = h.cy-h.ry; s += `<path d="M${h.cx-36} ${top+24}Q${h.cx} ${top+6} ${h.cx+36} ${top+24}" fill="none" stroke="url(#${au})" stroke-width="6" stroke-linecap="round"/><circle cx="${h.cx}" cy="${top+15}" r="5" fill="${a1}" stroke="#fff" stroke-width="1.5"/>`; }
-  s += sp.front(lv);
-  s += faceSVG(face, mood, blink);
-  s += shoe(117, lv, sp, m, au) + mirror(shoe(117, lv, sp, m, au));
-  return `<svg viewBox="0 0 200 200" aria-hidden="true">${s}</svg>`;
+  if (back.id==='mochila') s += both(`<path d="M84 101C80 116 80 128 82 142" stroke="${back.c}" stroke-width="6" stroke-linecap="round" fill="none"/>`);
+  // pescoço
+  if (acc.id==='cachecol') s += `<path d="M74 98Q100 114 126 98L128 108Q100 124 72 108Z" fill="${acc.c}" ${sw(acc.c)}/><path d="M110 110L120 136L107 133L101 112Z" fill="${dark(acc.c,.15)}" ${sw(acc.c)}/><path d="M108 132l2 5M114 133l2 5" stroke="${dark(acc.c,.3)}" stroke-width="2"/>`;
+  if (acc.id==='gravata') s += `<path d="M100 105L88 98V112ZM100 105L112 98V112Z" fill="${acc.c}" ${sw(acc.c)}/><circle cx="100" cy="105" r="4" fill="${dark(acc.c,.2)}"/>`;
+
+  // cabeça (desenhada nas coordenadas antigas e encaixada no corpo)
+  let hd = sp.crest ? sp.crest(lv) : '';
+  hd += `<ellipse cx="${h.cx}" cy="${h.cy}" rx="${h.rx}" ry="${h.ry}" fill="url(#${g})"/>`;
+  hd += `<ellipse cx="${h.cx}" cy="${r1(h.cy+h.ry*.44)}" rx="${r1(h.rx*.5)}" ry="${r1(h.ry*.3)}" fill="${sp.belly}" opacity=".75"/>`;
+  hd += `<circle cx="${h.cx-7}" cy="${r1(h.cy+h.ry*.3)}" r="2.2" fill="${INK}" opacity=".45"/><circle cx="${h.cx+7}" cy="${r1(h.cy+h.ry*.3)}" r="2.2" fill="${INK}" opacity=".45"/>`;
+  hd += sp.front(lv);
+  hd += faceSVG(face, mood, blink);
+  hd += glassesSVG(acc, face);
+  hd += hatSVG(hat, h).replace(/url\(#AU\)/g, `url(#${au})`);
+  s += `<g transform="${headT}">${hd}</g>`;
+  return `<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`;
 }
 
 /* ---------- ícones ---------- */
@@ -623,7 +824,7 @@ const cap = () => CAP[S.lvl];
 const talentMul = k => !S.sp ? 1 : S.sp.talent==='all' ? 1.25 : S.sp.talent===k ? 1.5 : 1;
 
 /* ---------- estado ---------- */
-const S = { sp:null, chosen:null, stats:{}, attr:{}, xp:0, lvl:0, sleeping:false, override:null, busy:false, tickN:0, dexLook:null };
+const S = { sp:null, chosen:null, stats:{}, attr:{}, xp:0, lvl:0, sleeping:false, override:null, busy:false, tickN:0, dexLook:null, outfit:null, slot:'corpo', seen:0 };
 const G = { on:false, tr:null, round:0, hits:[], pos:0, dir:1, raf:0, last:0, zoneAt:0, zoneW:0, wait:false };
 let timers = [], overrideT, bubbleT, toastT, blinkT;
 const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
@@ -636,6 +837,7 @@ const el = {
   evoFill:$('#evoFill'), evoNum:$('#evoNum'), evoText:$('#evoText'),
   btnDex:$('#btnDex'), btnCare:$('#btnCare'), btnTrain:$('#btnTrain'), btnBattle:$('#btnBattle'), battleLabel:$('#battleLabel'), battleIcon:$('#battleIcon'),
   careP:$('#carePanel'), careGrid:$('#careGrid'), careSub:$('#careSub'),
+  wardP:$('#wardPanel'), btnWard:$('#btnWard'), wardSub:$('#wardSub'), slotTabs:$('#slotTabs'), wardItems:$('#wardItems'), swatches:$('#swatches'), wardRand:$('#wardRand'),
   dexP:$('#dexPanel'), dexGrid:$('#dexGrid'), dexInfo:$('#dexInfo'), evoStrip:$('#evoStrip'),
   trainP:$('#trainPanel'), trainSub:$('#trainSub'), attrs:$('#attrs'), trainGrid:$('#trainGrid'),
   game:$('#game'), gName:$('#gName'), gDots:$('#gDots'), meter:$('#meter'), gZone:$('#gZone'), gMark:$('#gMark'), gMsg:$('#gMsg'), gGo:$('#gGo'), gQuit:$('#gQuit'),
@@ -722,7 +924,7 @@ function renderEvo(){
     const span = THRESH[i+1]-THRESH[i], cur = S.xp-THRESH[i];
     el.evoFill.style.width = (cur/span*100)+'%';
     el.evoNum.textContent = `${Math.floor(cur)} / ${span} XP`;
-    el.evoText.textContent = `Próxima forma: ${STAGES[i+1]} (ganha ${GEAR[i+1]}). Treinar rende mais XP.`;
+    el.evoText.textContent = `Próxima forma: ${STAGES[i+1]} (ganha ${newItems(i+1).length} roupas novas). Treinar rende mais XP.`;
   } else {
     el.evoFill.style.width = '100%';
     el.evoNum.textContent = 'Máximo';
@@ -743,8 +945,9 @@ function gainXp(n){
     S.lvl = nl; renderEvo(); paintPet();
     el.flash.classList.remove('on'); void el.flash.offsetWidth; el.flash.classList.add('on');
     fx('spark',10);
-    say(nl===MAXLV ? 'Virei lendário!' : 'Olha meu '+GEAR[nl].split(' ')[0]+'!', 3200);
-    toast(nl===MAXLV ? 'Lendário! Batalha liberada.' : `Evoluiu para ${STAGES[nl]}! Ganhou ${GEAR[nl]}.`);
+    say(nl===MAXLV ? 'Virei lendário!' : 'Tenho roupa nova!', 3200);
+    el.btnWard.classList.add('has-new'); if (!el.wardP.hidden) renderWardrobe();
+    toast(nl===MAXLV ? 'Lendário! Batalha liberada.' : `Evoluiu para ${STAGES[nl]}! Roupas novas no guarda-roupa.`);
     renderTrain(); if (!el.dexP.hidden) renderDex();
   } else renderEvo();
 }
@@ -895,7 +1098,7 @@ const TALK = {
   hunger:['Tô com fome!','Barriguinha vazia...'], happy:['Brinca comigo?','Tô entediado...'],
   energy:['Que soninho...','Quero dormir.'], clean:['Preciso de banho!','Tô fedendo...']
 };
-const CUTE = ['Rawr!','Você voltou!','Gosto daqui.','Vamos treinar?','Olha meu tênis!'];
+const CUTE = ['Rawr!','Você voltou!','Gosto daqui.','Vamos treinar?','Gostou da minha roupa?'];
 function tick(){
   if (!S.sp) return;
   S.tickN++;
@@ -935,6 +1138,7 @@ function hatch(){
     const sp = SPECIES.find(s => s.id===S.chosen) || roll();
     S.sp = sp;
     S.stats = {hunger:70, happy:80, energy:90, clean:95}; S.xp = 0; S.lvl = 0; S.sleeping = false; S.override = null;
+    S.outfit = stageOutfit(0, sp); S.seen = 0;
     S.attr = Object.fromEntries(ATTRS.map(a => [a.k, a.k===sp.talent ? 5 : 2]));
     el.egg.classList.remove('cracking'); el.egg.classList.add('hatched');
     el.flash.classList.remove('on'); void el.flash.offsetWidth; el.flash.classList.add('on');
@@ -945,7 +1149,7 @@ function hatch(){
     setCaption(spCaption(sp));
     say('Rawr! Eu sou '+article(sp.name)+sp.name+'!',3200);
     fx('spark',8);
-    unlockCare(true); renderDex(); renderTrain();
+    unlockCare(true); renderDex(); renderTrain(); renderWardrobe();
     later(() => { el.pet.classList.remove('pop'); S.busy = false; refreshPet(); }, 900);
     later(() => { el.egg.hidden = true; }, 2600);
     blinkLoop();
@@ -995,7 +1199,7 @@ function choose(sp){
   renderDex();
 }
 function openPanel(which){
-  const map = {care:[el.btnCare,el.careP], dex:[el.btnDex,el.dexP], train:[el.btnTrain,el.trainP]};
+  const map = {care:[el.btnCare,el.careP], dex:[el.btnDex,el.dexP], train:[el.btnTrain,el.trainP], ward:[el.btnWard,el.wardP]};
   let any = false;
   Object.entries(map).forEach(([k,[b,p]]) => {
     const open = k===which && p.hidden;
@@ -1004,7 +1208,86 @@ function openPanel(which){
   if (el.trainP.hidden && G.on) stopGame();
   if (!el.trainP.hidden) renderTrain();
   if (!el.dexP.hidden){ S.dexLook = null; renderDex(); }
+  if (!el.wardP.hidden){ renderWardrobe(); S.seen = S.lvl; el.btnWard.classList.remove('has-new'); }
+  el.device.classList.toggle('ward-open', !el.wardP.hidden);
+  if (!el.wardP.hidden) fitWardStage();
   el.device.classList.toggle('sheet-open', any);
+}
+
+/* ---------- guarda-roupa ---------- */
+const LIKE = ['Ficou lindo!','Que estilo!','Amei!','Tô chique!','Gostei!'];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function buildWardrobe(){
+  el.slotTabs.innerHTML = SLOTS.map(sl =>
+    `<button class="slot-tab" type="button" role="tab" data-slot="${sl.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${sl.svg}</svg>${sl.label}</button>`).join('');
+  el.swatches.innerHTML = PALETTE.map(c => `<button class="sw" type="button" data-c="${c}" style="--c:${c}" aria-label="Cor ${c}"></button>`).join('');
+  el.slotTabs.addEventListener('click', e => {
+    const b = e.target.closest('[data-slot]'); if (!b) return;
+    S.slot = b.dataset.slot; renderWardrobe(); el.wardItems.scrollLeft = 0;
+  });
+  el.wardItems.addEventListener('click', e => {
+    const b = e.target.closest('[data-item]'); if (!b || b.disabled || !S.sp) return;
+    const cur = S.outfit[S.slot] || {};
+    wear(S.slot, {id:b.dataset.item, c:cur.c || S.sp.acc[0]});
+  });
+  el.swatches.addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b || !S.sp) return;
+    const cur = S.outfit[S.slot]; if (!cur || cur.id==='nada') return;
+    wear(S.slot, {id:cur.id, c:b.dataset.c});
+  });
+  el.wardRand.addEventListener('click', surprise);
+}
+function wear(slot, o){
+  S.outfit = Object.assign({}, S.outfit, {[slot]:o});
+  // vestido e saia já cobrem as pernas: tira a calça para não brigar
+  if (slot==='corpo' && o.id==='vestido' && S.outfit.pernas && S.outfit.pernas.id!=='nada') S.outfit.pernas = {id:'nada'};
+  if (slot==='pernas' && o.id!=='nada' && S.outfit.corpo && S.outfit.corpo.id==='vestido') S.outfit.corpo = {id:'nada'};
+  if (S.sleeping) wake();
+  transient('happy','a-happy',800); fx('spark',3);
+  if (o.id!=='nada' && Math.random()<.6) say(pick(LIKE),1400);
+  renderWardrobe(); if (!el.dexP.hidden) renderDex();
+}
+function surprise(){
+  if (!S.sp) return;
+  const o = {};
+  SLOTS.forEach(sl => {
+    const free = itemsOf(sl.k).filter(i => i.lv<=S.lvl);
+    const it = Math.random()<.3 ? free[0] : pick(free);
+    o[sl.k] = {id:it.id, c:pick(PALETTE)};
+  });
+  if (o.corpo.id==='vestido') o.pernas = {id:'nada'};
+  if (o.pes.id==='nada') o.pes = {id:'tenis', c:pick(PALETTE)};
+  S.outfit = o;
+  transient('happy','a-happy',900); fx('spark',6); say('Tcharã!',1400);
+  renderWardrobe();
+}
+// no guarda-roupa o dino sobe e cresce para ficar à vista, logo acima do painel
+function fitWardStage(){
+  const H = el.device.clientHeight, W = el.device.clientWidth, top = el.wardP.offsetTop;   // offsetTop ignora a animação de entrada
+  const free = top - 118;                                 // espaço entre o topo e o painel (menos o balão)
+  const w = Math.max(110, Math.min(W*.54*GROW[S.lvl], free));
+  el.device.style.setProperty('--ward-floor', (H - top + 24)+'px');
+  el.device.style.setProperty('--ward-w', w+'px');
+}
+function renderWardrobe(){
+  const on = !!S.sp;
+  el.wardSub.textContent = on ? 'Toque numa peça e depois numa cor.' : 'Choque o ovo primeiro.';
+  el.wardRand.disabled = !on;
+  el.slotTabs.querySelectorAll('[data-slot]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.slot===S.slot)));
+  const sl = SLOTS.find(x => x.k===S.slot);
+  const sp = S.sp || SPECIES.find(s => s.id===S.chosen) || SPECIES[0];
+  const base = S.outfit || stageOutfit(0, sp), cur = base[S.slot] || {id:'nada'};
+  el.wardItems.innerHTML = itemsOf(S.slot).map(it => {
+    const locked = !on || it.lv > S.lvl, fresh = on && !locked && it.lv>S.seen;
+    const o = Object.assign({}, base, {[S.slot]:{id:it.id, c:cur.c}});
+    return `<button class="w-item${cur.id===it.id?' sel':''}" type="button" data-item="${it.id}" ${locked?'disabled':''} aria-label="${it.name}">`
+      + dinoSVG(sp,'content',false,`w-${it.id}`,S.lvl,o,sl.vb)
+      + (locked && on ? `<span class="lock">${STAGES[it.lv]}</span>` : '') + (fresh ? '<span class="new">novo</span>' : '')
+      + `<span>${it.name}</span></button>`;
+  }).join('');
+  const colorable = on && cur.id!=='nada';
+  el.swatches.setAttribute('aria-disabled', String(!colorable));
+  el.swatches.querySelectorAll('.sw').forEach(b => b.classList.toggle('sel', colorable && b.dataset.c===cur.c));
 }
 
 /* ---------- reiniciar ---------- */
@@ -1012,7 +1295,8 @@ function reset(){
   if (G.on) stopGame();
   timers.forEach(clearTimeout); timers = [];
   clearTimeout(overrideT); clearTimeout(bubbleT); clearTimeout(blinkT);
-  Object.assign(S, {sp:null, chosen:null, attr:{}, xp:0, lvl:0, sleeping:false, override:null, busy:false, tickN:0, dexLook:null});
+  Object.assign(S, {sp:null, chosen:null, attr:{}, xp:0, lvl:0, sleeping:false, override:null, busy:false, tickN:0, dexLook:null, outfit:null, seen:0});
+  el.btnWard.classList.remove('has-new');
   el.egg.hidden = false; el.egg.className = 'egg';
   el.pet.hidden = true; el.pet.classList.remove('pop'); setAnim('');
   el.stage.classList.add('is-egg'); el.stage.style.setProperty('--grow',1);
@@ -1023,7 +1307,7 @@ function reset(){
   el.battleLabel.textContent = 'Batalha';
   setCaption('Cada ovo sorteia um dino. Ninguém sabe qual vem.');
   say('Toque no ovo!',0);
-  unlockCare(false); renderDex(); renderTrain();
+  unlockCare(false); renderDex(); renderTrain(); renderWardrobe();
 }
 
 /* ---------- eventos ---------- */
@@ -1031,6 +1315,8 @@ el.egg.addEventListener('click', hatch);
 el.pet.addEventListener('click', () => act('pet'));
 el.btnDex.addEventListener('click', () => openPanel('dex'));
 el.btnCare.addEventListener('click', () => openPanel('care'));
+el.btnWard.addEventListener('click', () => openPanel('ward'));
+addEventListener('resize', () => { if (!el.wardP.hidden) fitWardStage(); });
 el.btnTrain.addEventListener('click', () => openPanel('train'));
 el.trainGrid.addEventListener('click', e => {
   const b = e.target.closest('button[data-tr]'); if (b && !b.disabled) startTrain(TRAINS.find(t => t.id===b.dataset.tr));
@@ -1042,7 +1328,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 el.btnBattle.addEventListener('click', () => { if (!el.btnBattle.disabled) toast('Fase 2: o módulo de batalha entra aqui.'); });
 el.reset.addEventListener('click', () => { openPanel(null); reset(); });
 
-buildCare(); renderDex(); renderTrain();
+buildCare(); buildWardrobe(); renderDex(); renderTrain();
 setCaption('Cada ovo sorteia um dino. Ninguém sabe qual vem.'); say('Toque no ovo!',0);
 setInterval(tick, 1000);
 })();
